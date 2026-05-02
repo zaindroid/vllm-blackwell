@@ -1,0 +1,35 @@
+name: GPU compatibility report
+description: Share test results on a GPU not yet in the compatibility list
+labels: [compatibility]
+body:
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model
+      placeholder: e.g. RTX 5080
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did it work?
+      options:
+        - "Yes — works perfectly"
+        - "Yes — works with tweaks (describe below)"
+        - "No"
+    validations:
+      required: true
+
+  - type: input
+    id: driver
+    attributes:
+      label: NVIDIA driver version
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Any tweaks needed, performance observations, etc.

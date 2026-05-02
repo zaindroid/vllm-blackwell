@@ -1,0 +1,51 @@
+name: Bug report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU model
+      placeholder: e.g. RTX 5090
+    validations:
+      required: true
+
+  - type: input
+    id: driver
+    attributes:
+      label: NVIDIA driver version
+      placeholder: Output of nvidia-smi (top right corner)
+    validations:
+      required: true
+
+  - type: input
+    id: docker
+    attributes:
+      label: Docker version
+      placeholder: Output of docker --version
+    validations:
+      required: true
+
+  - type: input
+    id: image_tag
+    attributes:
+      label: Image tag used
+      placeholder: e.g. zainey4/vllm-blackwell:0.9.0.1-cu128
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Full error output
+      render: shell
+    validations:
+      required: true

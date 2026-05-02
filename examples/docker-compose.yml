@@ -1,0 +1,34 @@
+services:
+
+  # OpenAI-compatible LLM API — swap the model for any HuggingFace model
+  llm:
+    image: zainey4/vllm-blackwell:latest
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    command: >
+      python -m vllm.entrypoints.openai.api_server
+      --model meta-llama/Llama-3.2-3B-Instruct
+      --dtype bfloat16
+      --gpu-memory-utilization 0.85
+      --max-model-len 8192
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 180s
+
+volumes:
+  hf-cache:
