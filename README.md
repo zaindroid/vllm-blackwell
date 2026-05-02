@@ -4,7 +4,7 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/zainey4/vllm-blackwell)](https://hub.docker.com/r/zainey4/vllm-blackwell)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**vLLM 0.9.0.1 compiled from source with full NVIDIA Blackwell support (RTX 5090 / sm_120).**
+**vLLM 0.20.0 compiled from source with full NVIDIA Blackwell support (RTX 5090 / sm_120).**
 
 ---
 
@@ -61,7 +61,7 @@ curl http://localhost:8000/v1/chat/completions \
 ### Use as a base image
 
 ```dockerfile
-FROM zainey4/vllm-blackwell:0.9.0.1-cu128
+FROM zainey4/vllm-blackwell:0.20.0-cu128
 
 WORKDIR /app
 COPY requirements.txt .
@@ -110,7 +110,7 @@ volumes:
 
 | Component | Version |
 |-----------|---------|
-| vLLM | 0.9.0.1 |
+| vLLM | 0.20.0 |
 | PyTorch | 2.9.1+cu128 |
 | CUDA | 12.8.1 |
 | Python | 3.10 |
@@ -139,7 +139,6 @@ The following are set by default. Override them in your `docker run` command or 
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `VLLM_USE_V1` | `0` | V1 engine's bundled flash_attn binary lacks sm_120 kernels |
 | `VLLM_WORKER_MULTIPROC_METHOD` | `spawn` | Required — CUDA cannot reinitialize in a forked subprocess |
 | `VLLM_FLASH_ATTN_VERSION` | `2` | Flash Attention 3 is not yet supported on Blackwell |
 
@@ -162,7 +161,6 @@ docker build -t vllm-blackwell:latest .
 ## Known limitations
 
 - **Flash Attention 3** is not yet supported on Blackwell — FA2 is used automatically
-- **V1 engine** is disabled by default (`VLLM_USE_V1=0`) — the bundled FA binary in V1 also lacks sm_120
 - **CUDA 12.8+** and **driver 575+** are required on the host
 
 ---

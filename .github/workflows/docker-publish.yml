@@ -38,6 +38,6 @@ jobs:
           push: true
           tags: |
             ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:0.9.0.1-cu128
+            ${{ env.IMAGE }}:0.20.0-cu128
           cache-from: type=gha
           cache-to: type=gha,mode=max
